@@ -1,0 +1,13 @@
+# startup.nsh
+# Shell UEFI uruchamia ten plik automatycznie przy starcie z wpisu "MiniVisor Loader".
+# 1) laduje hypervisor MiniVisor, 2) startuje Windows (ktory wchodzi juz POD hypervisorem).
+# Jesli litery fs# / sciezka bootmgfw sie roznia na Twoim sprzecie, dostroimy je przy setupie.
+@echo -off
+echo.
+echo ================================
+echo   MiniVisor loader
+echo ================================
+echo Ladowanie hypervisora...
+load MiniVisorDxe.efi
+echo Start Windows...
+\EFI\Microsoft\Boot\bootmgfw.efi
